@@ -1,0 +1,24 @@
+[project]
+name = "ai-agent-cli"
+version = "1.0.0"
+description = "A CLI AI agent that answers questions by calling real tools (calculator, unit converter, datetime, knowledge base) via Gemini function calling."
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+ai-agent = "ai_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ai_agent", "ai_agent.tools"]
