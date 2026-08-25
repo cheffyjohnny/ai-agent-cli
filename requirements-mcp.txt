@@ -1,0 +1,9 @@
+# Optional — only needed to run ai_agent/mcp_server.py.
+# Kept separate from pyproject.toml (which requires-python = ">=3.9") because
+# the mcp SDK itself requires Python >=3.10. Install into a separate venv:
+#
+#   python3.12 -m venv .venv-mcp && .venv-mcp/bin/pip install -r requirements-mcp.txt
+#   .venv-mcp/bin/python -m ai_agent.mcp_server        # stdio MCP server
+#   .venv-mcp/bin/mcp dev ai_agent/mcp_server.py        # interactive inspector UI
+#
+mcp[cli]==2.1.0

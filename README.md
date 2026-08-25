@@ -38,6 +38,23 @@ cp .env.example .env   # then fill in GEMINI_API_KEY
 | `.venv/bin/ai-agent` | Run the interactive CLI |
 | `.venv/bin/pytest` | Run the test suite |
 
+## MCP server (optional)
+
+The same four tools are also exposed as an [MCP](https://modelcontextprotocol.io)
+server (`ai_agent/mcp_server.py`), so any MCP client (Claude Desktop, Claude
+Code, etc.) can call them too — not just Gemini via the agent loop above. It
+reuses `ToolRegistry.call()` directly rather than duplicating any tool logic.
+
+This needs its **own, separate virtual environment** — the `mcp` SDK requires
+Python ≥3.10, while the rest of this project only requires 3.9+:
+
+```bash
+python3.12 -m venv .venv-mcp
+.venv-mcp/bin/pip install -r requirements-mcp.txt
+.venv-mcp/bin/python -m ai_agent.mcp_server    # stdio MCP server
+.venv-mcp/bin/mcp dev ai_agent/mcp_server.py    # interactive inspector UI
+```
+
 ## Architecture
 
 ```
